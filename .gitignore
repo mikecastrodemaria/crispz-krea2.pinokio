@@ -7,3 +7,6 @@ logs/
 __pycache__/
 *.pyc
 .DS_Store
+
+# --- Claude Code / local tools ---
+CLAUDE.md
