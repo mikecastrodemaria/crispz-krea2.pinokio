@@ -2,7 +2,7 @@
 
 1-click [Pinokio](https://pinokio.computer) launcher for
 **[crispz-krea2](https://github.com/mikecastrodemaria/crispz-krea2)** — a
-**Krea 2** creation studio (Fooocus-style, 100% local).
+**Krea 2** creation and editing studio (Fooocus-style, 100% local).
 
 ## What it does
 
@@ -20,12 +20,26 @@ Installs and launches crispz-krea2 in one click:
 
 ## Features
 
-txt2img · **pure-ESRGAN** upscale · single-file/Civitai checkpoints + LoRA
+txt2img · **instruction editing** from a reference image (the **Edit (references)**
+tab, app 1.17+) · **pure-ESRGAN** upscale · single-file/Civitai checkpoints + LoRA
 switching · styles · Describe / Improve prompt & Vision Mix (Ollama) · Remove BG ·
-Face Swap · CLI + the crispz family CLI protocol v1 (`czp`).
+Face Swap · CLI + the crispz family CLI protocol v1 (`czp`, `edit` op included).
+
+**Edit (references)**: give an image and an instruction ("change the background to a
+snowy mountain landscape", "the same person, sitting at a cafe terrace") and get the
+edited image. Krea 2 has no edit pipeline: the app edits through the community edit
+LoRAs of [`conradlocke/krea2-identity-edit`](https://huggingface.co/conradlocke/krea2-identity-edit)
+(*Identity edit v2*, *General edit v2*), **downloaded from Hugging Face the first time
+a preset is used** — nothing to install here. They carry their author's own licence
+on top of the Krea 2 terms: read both before a client job. An edit costs more VRAM
+than a txt2img of the same size (measured on an RTX 5090 at 832×1216: 17 to 21 GB at
+peak with one reference, 25 GB with two, about 28 s per edit).
+
+> Already installed? Click **Update** to get the Edit tab (app 1.17.0).
 
 > **No img2img, no inpaint.** Krea 2 has no img2img pipeline in diffusers, so the
-> refine pass, inpaint and outpaint are unavailable here — the CLI protocol
+> refine pass, inpaint and outpaint are unavailable here (the Edit tab rewrites an
+> image from an instruction; it takes no mask and no denoise strength) — the CLI protocol
 > announces that honestly (`supports.img2img: false`, `inpaint: false`) rather
 > than failing at call time. To refine or inpaint a Krea 2 image, pass it through
 > **crispz-studio** or **crispz-krea**.

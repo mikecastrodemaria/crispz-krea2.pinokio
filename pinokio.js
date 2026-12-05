@@ -2,7 +2,7 @@ const path = require('path')
 module.exports = {
   version: "7.0",
   title: "crispz-krea2",
-  description: "Krea 2 txt2img studio (Fooocus-style, 100% local): txt2img, pure-ESRGAN upscale, single-file/Civitai models, LoRA, styles, Describe/Improve & Vision Mix (Ollama), Remove BG, Face Swap. https://github.com/mikecastrodemaria/crispz-krea2",
+  description: "Krea 2 txt2img and editing studio (Fooocus-style, 100% local): txt2img, instruction editing from a reference image (Edit tab, community edit LoRAs), pure-ESRGAN upscale, single-file/Civitai models, LoRA, styles, Describe/Improve & Vision Mix (Ollama), Remove BG, Face Swap. https://github.com/mikecastrodemaria/crispz-krea2",
   icon: "icon.png",
   menu: async (kernel, info) => {
     let installed = info.exists("app/env")
